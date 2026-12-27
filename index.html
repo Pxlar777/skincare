@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La tua skincare di oggi</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f7f3ee;
+    --card: #fffdfb;
+    --ink: #23201e;
+    --muted: #756d66;
+    --line: #e8dfd6;
+    --accent: #c47f57;
+    --accent-soft: #f8ebe1;
+    --shadow: 0 12px 36px rgba(70,45,25,.07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #191715; --card: #24211f; --ink: #f1ece7; --muted: #a79d94;
+      --line: #38322e; --accent: #dda37d; --accent-soft: #332720;
+      --shadow: 0 12px 36px rgba(0,0,0,.3);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--ink);
+  }
+  .wrap { max-width: 620px; margin: 0 auto; padding: 34px 18px 60px; }
+  header { margin-bottom: 22px; }
+  .date { font-size: .82rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-size: clamp(1.8rem, 6vw, 2.5rem); line-height: 1.12; margin: 6px 0 6px; letter-spacing: -.03em; }
+  .sub { color: var(--muted); margin: 0; font-size: .96rem; }
+
+  .routine {
+    background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+    padding: 26px 22px; box-shadow: var(--shadow);
+  }
+  .routine-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 20px; }
+  .routine-head h2 { font-size: 1.35rem; margin: 0; letter-spacing: -.02em; }
+  .routine-head .tag { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+  .step { display: flex; gap: 14px; align-items: flex-start; padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .step:last-child { border-bottom: 0; }
+  .n {
+    flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--accent-soft);
+    color: var(--accent); font-weight: 700; font-size: .85rem;
+    display: flex; align-items: center; justify-content: center; margin-top: 1px;
+  }
+  .product { font-weight: 650; }
+  .detail { color: var(--muted); font-size: .9rem; margin-top: 2px; }
+  .extra {
+    margin-top: 16px; padding: 13px 15px; border-radius: 14px;
+    background: var(--accent-soft); color: var(--ink); font-size: .94rem; font-weight: 550;
+  }
+  .extra:empty { display: none; }
+
+  .panel { margin-top: 22px; }
+  .label { font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); margin: 16px 0 8px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 7px; }
+  .pill {
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    padding: 8px 14px; border-radius: 999px; font: inherit; font-size: .9rem; cursor: pointer;
+    transition: .15s ease;
+  }
+  .pill:hover { border-color: var(--accent); }
+  .pill[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 650; }
+  .foot { margin-top: 26px; font-size: .87rem; color: var(--muted); }
+  .foot strong { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="date" id="date"></div>
+  <h1>La tua skincare di oggi</h1>
+  <p class="sub">Quello che devi fare, adesso.</p>
+</header>
+
+<main class="routine" aria-live="polite">
+  <div class="routine-head">
+    <h2 id="title"></h2>
+    <span class="tag" id="tag"></span>
+  </div>
+  <div id="steps"></div>
+  <div class="extra" id="extra"></div>
+</main>
+
+<div class="panel">
+  <div class="label">Momento</div>
+  <div class="pills" id="fascia"></div>
+  <div class="label">Giorno</div>
+  <div class="pills" id="giorno"></div>
+  <div class="label">Come è la tua pelle oggi</div>
+  <div class="pills" id="necessita"></div>
+</div>
+
+<p class="foot"><strong>Promemoria:</strong> non usare Benzac, Azelaic e Vichy nella stessa sera. L'SPF del mattino va messo ogni giorno, anche se non hai attivi quella sera.</p>
+
+</div>
+
+<script>
+const GIORNI = ["lunedì","martedì","mercoledì","giovedì","venerdì","sabato","domenica"];
+const NECESSITA = ["normale","secca","impurita","sensibile"];
+
+// Ogni riga: [prodotto, dettaglio opzionale]
+const ROUTINE = {
+  "mattina": {
+    "lunedì": [
+      ["CeraVe Foaming Cleanser", "detersione delicata"],
+      ["The Ordinary Caffeine 5% + EGCG", "siero occhi, piccoli tocchi senza sfregare"],
+      ["Vichy Normaderm Double-Correction", "idratante con salicilico"],
+      ["Protezione solare SPF 50", "ultimo passo, ogni mattina"]
+    ],
+    "martedì": [
+      ["CeraVe Foaming Cleanser", "detersione delicata"],
+      ["The Ordinary Caffeine 5% + EGCG", "siero occhi, piccoli tocchi senza sfregare"],
+      ["Vichy Normaderm Double-Correction", "idratante con salicilico"],
+      ["Protezione solare SPF 50", "ultimo passo, ogni mattina"]
+    ],
+    "mercoledì": [
+      ["CeraVe Foaming Cleanser", "detersione delicata"],
+      ["The Ordinary Caffeine 5% + EGCG", "siero occhi, piccoli tocchi senza sfregare"],
+      ["Vichy Normaderm Double-Correction", "idratante con salicilico"],
+      ["Protezione solare SPF 50", "ultimo passo, ogni mattina"]
+    ],
+    "giovedì": [
+      ["CeraVe Foaming Cleanser", "detersione delicata"],
+      ["The Ordinary Caffeine 5% + EGCG", "siero occhi, piccoli tocchi senza sfregare"],
+      ["Vichy Normaderm Double-Correction", "idratante con salicilico"],
+      ["Protezione solare SPF 50", "ultimo passo, ogni mattina"]
+    ],
+    "venerdì": [
+      ["CeraVe Foaming Cleanser", "detersione delicata"],
+      ["The Ordinary Caffeine 5% + EGCG", "siero occhi, piccoli tocchi senza sfregare"],
+      ["Vichy Normaderm Double-Correction", "idratante con salicilico"],
+      ["Protezione solare SPF 50", "ultimo passo, ogni mattina"]
+    ],
+    "sabato": [
+      ["CeraVe Foaming Cleanser", "detersione delicata"],
+      ["The Ordinary Caffeine 5% + EGCG", "siero occhi, piccoli tocchi senza sfregare"],
+      ["Skin1004 Centella Hyalu-Cica Moisture Cream", "idratazione lenitiva"],
+      ["Protezione solare SPF 50", "ultimo passo, ogni mattina"]
+    ],
+    "domenica": [
+      ["CeraVe Foaming Cleanser", "detersione delicata"],
+      ["The Ordinary Caffeine 5% + EGCG", "siero occhi, piccoli tocchi senza sfregare"],
+      ["Skin1004 Centella Hyalu-Cica Moisture Cream", "idratazione lenitiva"],
+      ["Protezione solare SPF 50", "ultimo passo, ogni mattina"]
+    ]
+  },
+  "sera": {
+    "lunedì": [
+      ["CeraVe Foaming Cleanser", "rimuovi protezione e impurità"],
+      ["The Ordinary Azelaic Acid Suspension 10%", "strato sottile, lascia assorbire"],
+      ["Skin1004 Centella Hyalu-Cica Moisture Cream", "lenisce e idrata"]
+    ],
+    "martedì": [
+      ["CeraVe Foaming Cleanser", "rimuovi protezione e impurità"],
+      ["Benzac 10% Gel", "solo sulle zone con imperfezioni"],
+      ["Skin1004 Centella Hyalu-Cica Moisture Cream", "lenisce e idrata"]
+    ],
+    "mercoledì": [
+      ["CeraVe Foaming Cleanser", "rimuovi protezione e impurità"],
+      ["Vichy Normaderm Double-Correction", "idratante con salicilico"],
+      ["The Ordinary Caffeine 5% + EGCG", "siero occhi, piccoli tocchi"]
+    ],
+    "giovedì": [
+      ["CeraVe Foaming Cleanser", "rimuovi protezione e impurità"],
+      ["The Ordinary Azelaic Acid Suspension 10%", "strato sottile, lascia assorbire"],
+      ["Skin1004 Centella Hyalu-Cica Moisture Cream", "lenisce e idrata"]
+    ],
+    "venerdì": [
+      ["CeraVe Foaming Cleanser", "rimuovi protezione e impurità"],
+      ["Benzac 10% Gel", "solo sulle zone con imperfezioni"],
+      ["Skin1004 Centella Hyalu-Cica Moisture Cream", "lenisce e idrata"]
+    ],
+    "sabato": [
+      ["CeraVe Foaming Cleanser", "rimuovi protezione e impurità"],
+      ["The Ordinary Caffeine 5% + EGCG", "siero occhi, piccoli tocchi"],
+      ["Skin1004 Centella Hyalu-Cica Moisture Cream", "sera di reset, niente attivi"]
+    ],
+    "domenica": [
+      ["CeraVe Foaming Cleanser", "rimuovi protezione e impurità"],
+      ["Skin1004 Centella Hyalu-Cica Moisture Cream", "sera di reset, niente attivi"]
+    ]
+  }
+};
+
+const EXTRA = {
+  "mattina": {
+    "normale": "",
+    "secca": "Oggi metti Skin1004 Centella al posto di Vichy Normaderm.",
+    "impurita": "Non aggiungere altri attivi al mattino: Vichy contiene già salicilico.",
+    "sensibile": "Solo CeraVe + Skin1004 Centella + protezione solare, meglio se minerale."
+  },
+  "sera": {
+    "normale": "",
+    "secca": "Aggiungi un doppio strato di Skin1004; se pizzica, salta l'attivo di stasera.",
+    "impurita": "Non mescolare Benzac con Azelaic o Vichy nella stessa sera.",
+    "sensibile": "Salta Benzac e acidi stasera: solo CeraVe + Skin1004 Centella."
+  }
+};
+
+const oggi = new Date();
+const jsDay = oggi.getDay(); // 0 = domenica
+const giornoOggi = GIORNI[(jsDay + 6) % 7];
+const fasciaOggi = oggi.getHours() < 12 ? "mattina" : "sera";
+const dataKey = "skincare-" + oggi.getFullYear() + "-" + (oggi.getMonth() + 1) + "-" + oggi.getDate();
+
+let state = { fascia: fasciaOggi, giorno: giornoOggi, necessita: "normale" };
+try { state.necessita = localStorage.getItem(dataKey) || "normale"; } catch (e) {}
+
+function renderPills() {
+  const map = [
+    ["fascia", [["mattina","☀️ Mattina"],["sera","🌙 Sera"]], state.fascia, "fascia"],
+    ["giorno", GIORNI.map(g => [g, g.slice(0,3)]), state.giorno, "giorno"],
+    ["necessita", NECESSITA.map(n => [n, n]), state.necessita, "necessita"]
+  ];
+  for (const [host, items, active, attr] of map) {
+    document.getElementById(host).innerHTML = items.map(([val, label]) =>
+      `<button class="pill" data-${attr}="${val}" aria-pressed="${active === val}">${label}</button>`).join("");
+  }
+}
+
+function renderRoutine() {
+  const morning = state.fascia === "mattina";
+  const steps = ROUTINE[state.fascia][state.giorno];
+  document.getElementById("date").textContent =
+    oggi.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
+  document.getElementById("title").textContent = morning ? "☀️ Routine del mattino" : "🌙 Routine della sera";
+  document.getElementById("tag").textContent = state.giorno + " · pelle " + state.necessita;
+  document.getElementById("steps").innerHTML = steps.map(([product, detail], i) =>
+    `<div class="step"><div class="n">${i + 1}</div><div>` +
+    `<div class="product">${product}</div>` +
+    (detail ? `<div class="detail">${detail}</div>` : "") +
+    `</div></div>`).join("");
+  document.getElementById("extra").textContent = EXTRA[state.fascia][state.necessita] || "";
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest(".pill");
+  if (!b) return;
+  if (b.dataset.fascia) state.fascia = b.dataset.fascia;
+  if (b.dataset.giorno) state.giorno = b.dataset.giorno;
+  if (b.dataset.necessita) {
+    state.necessita = b.dataset.necessita;
+    try { localStorage.setItem(dataKey, state.necessita); } catch (err) {}
+  }
+  renderPills();
+  renderRoutine();
+});
+
+renderPills();
+renderRoutine();
+</script>
+</body>
+</html>
