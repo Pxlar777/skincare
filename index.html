@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>La Mia Skincare Settimanale</title>
+    <title>SkinPlan Settimanale</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
@@ -37,7 +37,6 @@
             color: #1e293b;
             -webkit-tap-highlight-color: transparent;
         }
-        /* Hide scrollbar for horizontal day tabs on mobile */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -61,28 +60,27 @@
 
     <!-- Header -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-        <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center font-bold text-lg shadow-sm">
+        <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
                     </svg>
                 </div>
-                <div>
-                    <h1 class="text-base font-bold text-slate-900 leading-tight">SkinPlan Settimanale</h1>
-                    <p class="text-xs text-slate-500">Su misura per i tuoi prodotti</p>
+                <div class="truncate">
+                    <h1 class="text-base font-bold text-slate-900 leading-tight truncate">SkinPlan Settimanale</h1>
+                    <div class="flex items-center gap-2 mt-0.5">
+                        <p class="text-xs text-slate-500 hidden sm:block">Su misura per i tuoi prodotti</p>
+                        <span id="saveStatus" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-sage-50 text-sage-700 inline-flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-sage-600"></span> Salvato ✓
+                        </span>
+                    </div>
                 </div>
             </div>
-            <div class="flex items-center gap-2">
-                <span id="saveStatus" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 hidden sm:inline-flex items-center gap-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
-                    In attesa...
-                </span>
-                <button id="toggleProductsBtn" class="text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl transition flex items-center gap-1.5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-                    <span>I miei prodotti</span>
-                </button>
-            </div>
+            <button id="toggleProductsBtn" type="button" class="text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl transition flex items-center gap-1.5 shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                <span>I miei prodotti</span>
+            </button>
         </div>
     </header>
 
@@ -95,12 +93,12 @@
                 Com'è la tua pelle oggi?
             </h2>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
                 <!-- Option A -->
                 <button type="button" id="btnModeA" onclick="setSkinMode('bump')" class="text-left p-3.5 rounded-xl border-2 transition-all flex flex-col gap-1">
                     <div class="flex items-center justify-between w-full">
                         <span class="font-semibold text-sm text-slate-900">Solo bump e rossore</span>
-                        <span id="badgeModeA" class="w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center"></span>
+                        <span id="badgeModeA" class="w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0"></span>
                     </div>
                     <p class="text-xs text-slate-500 leading-relaxed">Segni post-brufolo e piccoli rilievi chiusi. Focus su barriera, lenitivi e Acido Azelaico 10%.</p>
                 </button>
@@ -108,10 +106,19 @@
                 <!-- Option B -->
                 <button type="button" id="btnModeB" onclick="setSkinMode('active')" class="text-left p-3.5 rounded-xl border-2 transition-all flex flex-col gap-1">
                     <div class="flex items-center justify-between w-full">
-                        <span class="font-semibold text-sm text-slate-900">Brufoli attivi + bump e rossore</span>
-                        <span id="badgeModeB" class="w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center"></span>
+                        <span class="font-semibold text-sm text-slate-900">Brufoli attivi + bump</span>
+                        <span id="badgeModeB" class="w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0"></span>
                     </div>
                     <p class="text-xs text-slate-500 leading-relaxed">Include Benzac 10% Gel (a risciacquo 1-2 min, giorni alterni) alternato ad Azelaico 10%.</p>
+                </button>
+
+                <!-- Option C: Urgente -->
+                <button type="button" id="btnModeC" onclick="setSkinMode('urgent')" class="text-left p-3.5 rounded-xl border-2 transition-all flex flex-col gap-1">
+                    <div class="flex items-center justify-between w-full">
+                        <span class="font-semibold text-sm text-rose-700">Brufoli attivi (Urgente)</span>
+                        <span id="badgeModeC" class="w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0"></span>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed">Azione immediata: Benzac 10% subito e <strong>solo sui brufoli</strong> (a risciacquo).</p>
                 </button>
             </div>
 
@@ -134,17 +141,17 @@
             </div>
         </section>
 
-        <!-- Dynamic Safety Banner (shows when Irritation or Squeezed is checked) -->
+        <!-- Dynamic Safety Banner -->
         <div id="safetyBanner" class="hidden rounded-2xl p-3.5 bg-rose-50 border border-rose-200 text-xs text-rose-900 flex items-start gap-2.5 shadow-sm">
             <svg class="w-5 h-5 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
             <div id="safetyBannerText"></div>
         </div>
 
-        <!-- 3. Routine Settimanale (Lunedì - Domenica) -->
+        <!-- 2. Routine Settimanale (Lunedì - Domenica) -->
         <section class="space-y-3">
             <div class="flex items-center justify-between px-1">
                 <h2 class="text-sm font-semibold text-slate-900 flex items-center gap-2">
-                    <span class="w-6 h-6 rounded-full bg-sage-100 text-sage-700 text-xs flex items-center justify-center font-bold">3</span>
+                    <span class="w-6 h-6 rounded-full bg-sage-100 text-sage-700 text-xs flex items-center justify-center font-bold">2</span>
                     La tua settimana
                 </h2>
                 <span id="weekFocusBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-sage-100 text-sage-800"></span>
@@ -155,12 +162,12 @@
 
             <!-- Selected Day Routine Card -->
             <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-5">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3 gap-2">
                     <div>
                         <h3 id="selectedDayTitle" class="text-base font-bold text-slate-900">Lunedì</h3>
                         <p id="selectedDaySubtitle" class="text-xs text-slate-500 mt-0.5"></p>
                     </div>
-                    <span id="selectedDayTag" class="text-xs font-semibold px-2.5 py-1 rounded-lg"></span>
+                    <span id="selectedDayTag" class="text-xs font-semibold px-2.5 py-1 rounded-lg shrink-0"></span>
                 </div>
 
                 <!-- AM Routine -->
@@ -185,9 +192,9 @@
                     <div id="pmSteps" class="space-y-2"></div>
                 </div>
 
-                <!-- Built-in Benzac Short-Contact Timer (Visible only on Benzac days) -->
+                <!-- Built-in Benzac Short-Contact Timer -->
                 <div id="benzacTimerBox" class="hidden rounded-xl p-3.5 bg-slate-900 text-white space-y-3">
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between gap-2">
                         <div>
                             <p class="text-xs font-semibold text-sage-200 uppercase tracking-wider">Timer Risciacquo Benzac 10%</p>
                             <p class="text-[11px] text-slate-300">Lascialo agire poco e risciacqua bene con acqua tiepida</p>
@@ -196,14 +203,14 @@
                     </div>
                     <div class="flex flex-wrap gap-2 items-center justify-between">
                         <div class="flex gap-1.5">
-                            <button onclick="setTimer(60)" class="px-2.5 py-1 text-xs rounded-lg bg-slate-700 hover:bg-slate-600 transition">1m</button>
-                            <button onclick="setTimer(120)" class="px-2.5 py-1 text-xs rounded-lg bg-slate-700 hover:bg-slate-600 transition">2m</button>
-                            <button onclick="setTimer(180)" class="px-2.5 py-1 text-xs rounded-lg bg-slate-700 hover:bg-slate-600 transition">3m</button>
-                            <button onclick="setTimer(300)" class="px-2.5 py-1 text-xs rounded-lg bg-slate-700 hover:bg-slate-600 transition">5m</button>
+                            <button type="button" onclick="setTimer(60)" class="px-2.5 py-1 text-xs rounded-lg bg-slate-700 hover:bg-slate-600 transition">1m</button>
+                            <button type="button" onclick="setTimer(120)" class="px-2.5 py-1 text-xs rounded-lg bg-slate-700 hover:bg-slate-600 transition">2m</button>
+                            <button type="button" onclick="setTimer(180)" class="px-2.5 py-1 text-xs rounded-lg bg-slate-700 hover:bg-slate-600 transition">3m</button>
+                            <button type="button" onclick="setTimer(300)" class="px-2.5 py-1 text-xs rounded-lg bg-slate-700 hover:bg-slate-600 transition">5m</button>
                         </div>
                         <div class="flex gap-2">
-                            <button id="timerStartBtn" onclick="toggleTimer()" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-sage-500 hover:bg-sage-600 text-white transition">Avvia</button>
-                            <button onclick="resetTimer()" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 transition">Reset</button>
+                            <button type="button" id="timerStartBtn" onclick="toggleTimer()" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-sage-500 hover:bg-sage-600 text-white transition">Avvia</button>
+                            <button type="button" onclick="resetTimer()" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 transition">Reset</button>
                         </div>
                     </div>
                 </div>
@@ -227,11 +234,11 @@
     </main>
 
     <!-- Products Modal Drawer -->
-    <div id="productsModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="productsModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-2xl p-5 shadow-xl max-h-[85vh] overflow-y-auto">
             <div class="flex items-center justify-between mb-4">
                 <h3 class="text-base font-bold text-slate-900">I tuoi prodotti</h3>
-                <button id="closeProductsBtn" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-lg">&times;</button>
+                <button type="button" id="closeProductsBtn" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-lg">&times;</button>
             </div>
             <div id="productList" class="space-y-2.5 mb-4"></div>
             <form onsubmit="addNewProduct(event)" class="flex gap-2 pt-3 border-t border-slate-100">
@@ -241,144 +248,29 @@
         </div>
     </div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        // --- Cloud Sync Setup ---
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-        let db = null;
-        let auth = null;
-        let currentUserId = null;
-        let isLoaded = false;
-
-        function setSaveStatus(status) {
-            const el = document.getElementById('saveStatus');
-            if (!el) return;
-            if (status === 'saving') {
-                el.className = 'text-[11px] font-medium px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 inline-flex items-center gap-1';
-                el.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Salvataggio...';
-            } else if (status === 'saved') {
-                el.className = 'text-[11px] font-medium px-2.5 py-1 rounded-full bg-sage-50 text-sage-700 inline-flex items-center gap-1';
-                el.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-sage-600"></span> Salvato ✓';
-            } else if (status === 'error') {
-                el.className = 'text-[11px] font-medium px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 inline-flex items-center gap-1';
-                el.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Offline';
-            }
-        }
-
-        async function initCloudStorage() {
-            try {
-                if (typeof __firebase_config === 'undefined') {
-                    isLoaded = true;
-                    return;
-                }
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const app = initializeApp(firebaseConfig);
-                db = getFirestore(app);
-                auth = getAuth(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                currentUserId = auth.currentUser?.uid;
-                if (!currentUserId) {
-                    isLoaded = true;
-                    return;
-                }
-
-                await loadSavedState();
-            } catch (err) {
-                console.error("Errore inizializzazione salvataggio:", err);
-                setSaveStatus('error');
-                isLoaded = true;
-            }
-        }
-
-        async function saveStateToCloud() {
-            if (!db || !currentUserId || !isLoaded) return;
-            setSaveStatus('saving');
-            try {
-                const stateRef = doc(db, 'artifacts', appId, 'users', currentUserId, 'skincare', 'userState');
-                await setDoc(stateRef, {
-                    mode: state.mode,
-                    selectedDay: state.selectedDay,
-                    irritation: state.irritation,
-                    squeezed: state.squeezed,
-                    checkedSteps: state.checkedSteps,
-                    completedHistory: state.completedHistory,
-                    products: state.products,
-                    updatedAt: new Date().toISOString()
-                });
-                setSaveStatus('saved');
-            } catch (err) {
-                console.error("Errore salvataggio stato:", err);
-                setSaveStatus('error');
-            }
-        }
-
-        async function loadSavedState() {
-            if (!db || !currentUserId) return;
-            try {
-                const stateRef = doc(db, 'artifacts', appId, 'users', currentUserId, 'skincare', 'userState');
-                const snap = await getDoc(stateRef);
-                if (snap.exists()) {
-                    const saved = snap.data();
-                    if (saved.mode) state.mode = saved.mode;
-                    if (typeof saved.selectedDay === 'number') state.selectedDay = saved.selectedDay;
-                    if (typeof saved.irritation === 'boolean') state.irritation = saved.irritation;
-                    if (typeof saved.squeezed === 'boolean') state.squeezed = saved.squeezed;
-                    if (saved.checkedSteps) state.checkedSteps = saved.checkedSteps;
-                    if (saved.completedHistory) state.completedHistory = saved.completedHistory;
-                    if (Array.isArray(saved.products) && saved.products.length > 0) state.products = saved.products;
-
-                    // Sync checkboxes in UI
-                    document.getElementById('toggleIrritation').checked = state.irritation;
-                    document.getElementById('toggleSqueezed').checked = state.squeezed;
-
-                    renderProductList();
-                    setSkinMode(state.mode, true);
-                    toggleSafetyFlag(true);
-                    setSaveStatus('saved');
-                }
-            } catch (err) {
-                console.error("Errore caricamento stato:", err);
-                setSaveStatus('error');
-            } finally {
-                isLoaded = true;
-            }
-        }
-
-        // Expose save helper globally for inline handlers
-        window.persistState = saveStateToCloud;
-        window.initCloudStorage = initCloudStorage;
-    </script>
-
     <script>
-        // --- State ---
+        // --- Config & Default State ---
+        const STORAGE_KEY = 'skinplan_user_state_v1';
         const DAYS = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
         const SHORT_DAYS = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
-        
+
+        const defaultProducts = [
+            { id: 'cerave', name: 'CeraVe Gel Moussant', role: 'Detergente', active: true },
+            { id: 'caffeine', name: 'The Ordinary Caffeine Solution 5% + EGCG', role: 'Contorno occhi (occhiaie e gonfiore)', active: true },
+            { id: 'skin1004', name: 'SKIN1004 Hyalu-Cica Moisture Cream', role: 'Idratante / Barriera', active: true },
+            { id: 'azelaic', name: 'The Ordinary Azelaic Acid 10%', role: 'Rossore e segni post-brufolo', active: true },
+            { id: 'benzac', name: 'Benzac 10% Gel', role: 'Perossido di Benzoile (a risciacquo)', active: true },
+            { id: 'spf', name: 'Protezione Solare SPF 50', role: 'Consigliata ogni mattina', active: false }
+        ];
+
         let state = {
-            mode: 'bump', // 'bump' | 'active'
-            selectedDay: new Date().getDay() === 0 ? 6 : new Date().getDay() - 1, // Monday = 0
+            mode: 'bump', // 'bump' | 'active' | 'urgent'
+            selectedDay: new Date().getDay() === 0 ? 6 : new Date().getDay() - 1,
             irritation: false,
             squeezed: false,
-            checkedSteps: {}, // key: `${dayIndex}-${period}-${stepIndex}`
-            completedHistory: {}, // key: dayIndex -> 'azelaic' | 'benzac' | 'rest'
-            photos: [null, null, null], // { base64, mimeType, dataUrl }
-            products: [
-                { id: 'cerave', name: 'CeraVe Gel Moussant', role: 'Detergente', active: true },
-                { id: 'caffeine', name: 'The Ordinary Caffeine Solution 5% + EGCG', role: 'Contorno occhi (occhiaie e gonfiore)', active: true },
-                { id: 'skin1004', name: 'SKIN1004 Hyalu-Cica Moisture Cream', role: 'Idratante / Barriera', active: true },
-                { id: 'azelaic', name: 'The Ordinary Azelaic Acid 10%', role: 'Rossore e segni post-brufolo', active: true },
-                { id: 'benzac', name: 'Benzac 10% Gel', role: 'Perossido di Benzoile (a risciacquo)', active: true },
-                { id: 'spf', name: 'Protezione Solare SPF 50', role: 'Consigliata ogni mattina', active: false }
-            ]
+            checkedSteps: {},
+            completedHistory: {}, // dayIndex -> 'azelaic' | 'benzac'
+            products: defaultProducts.map(p => ({ ...p }))
         };
 
         // --- Timer State ---
@@ -386,12 +278,65 @@
         let timerInterval = null;
         let timerRunning = false;
 
+        // --- Local Persistence (funziona ovunque, anche su Netlify / GitHub Pages) ---
+        function setSaveStatus(text, isOk = true) {
+            const el = document.getElementById('saveStatus');
+            if (!el) return;
+            if (isOk) {
+                el.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full bg-sage-50 text-sage-700 inline-flex items-center gap-1';
+                el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-sage-600"></span> ${text}`;
+            } else {
+                el.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 inline-flex items-center gap-1';
+                el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> ${text}`;
+            }
+        }
+
+        function persistState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    mode: state.mode,
+                    selectedDay: state.selectedDay,
+                    irritation: state.irritation,
+                    squeezed: state.squeezed,
+                    checkedSteps: state.checkedSteps,
+                    completedHistory: state.completedHistory,
+                    products: state.products
+                }));
+                setSaveStatus('Salvato ✓', true);
+            } catch (err) {
+                setSaveStatus('Non salvato', false);
+            }
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+                if (saved && typeof saved === 'object') {
+                    if (['bump', 'active', 'urgent'].includes(saved.mode)) state.mode = saved.mode;
+                    if (typeof saved.selectedDay === 'number' && saved.selectedDay >= 0 && saved.selectedDay <= 6) {
+                        state.selectedDay = saved.selectedDay;
+                    }
+                    if (typeof saved.irritation === 'boolean') state.irritation = saved.irritation;
+                    if (typeof saved.squeezed === 'boolean') state.squeezed = saved.squeezed;
+                    if (saved.checkedSteps && typeof saved.checkedSteps === 'object') state.checkedSteps = saved.checkedSteps;
+                    if (saved.completedHistory && typeof saved.completedHistory === 'object') state.completedHistory = saved.completedHistory;
+                    if (Array.isArray(saved.products) && saved.products.length > 0) state.products = saved.products;
+                }
+            } catch (err) {
+                console.error('Errore caricamento localStorage:', err);
+            }
+        }
+
         // --- Init ---
         window.onload = function () {
+            loadState();
+            document.getElementById('toggleIrritation').checked = state.irritation;
+            document.getElementById('toggleSqueezed').checked = state.squeezed;
             renderProductList();
-            setSkinMode('bump', true);
-            renderDayTabs();
-            if (window.initCloudStorage) window.initCloudStorage();
+            toggleSafetyFlag(true);
+            setSkinMode(state.mode, true);
         };
 
         // --- Mode Selection ---
@@ -399,46 +344,59 @@
             state.mode = mode;
             const btnA = document.getElementById('btnModeA');
             const btnB = document.getElementById('btnModeB');
+            const btnC = document.getElementById('btnModeC');
             const badgeA = document.getElementById('badgeModeA');
             const badgeB = document.getElementById('badgeModeB');
+            const badgeC = document.getElementById('badgeModeC');
             const focusBadge = document.getElementById('weekFocusBadge');
             const summaryBanner = document.getElementById('modeSummaryBanner');
             const summaryIcon = document.getElementById('modeSummaryIcon');
             const summaryText = document.getElementById('modeSummaryText');
 
+            // Reset base classes
+            [btnA, btnB, btnC].forEach(b => {
+                b.className = 'text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition-all flex flex-col gap-1';
+            });
+            [badgeA, badgeB, badgeC].forEach(b => {
+                b.innerHTML = '';
+                b.className = 'w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0';
+            });
+
             if (mode === 'bump') {
                 btnA.className = 'text-left p-3.5 rounded-xl border-2 border-sage-500 bg-sage-50/70 transition-all flex flex-col gap-1';
                 badgeA.innerHTML = '<span class="w-2 h-2 rounded-full bg-sage-600"></span>';
-                badgeA.className = 'w-4 h-4 rounded-full border-2 border-sage-600 flex items-center justify-center';
-
-                btnB.className = 'text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition-all flex flex-col gap-1';
-                badgeB.innerHTML = '';
-                badgeB.className = 'w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center';
+                badgeA.className = 'w-4 h-4 rounded-full border-2 border-sage-600 flex items-center justify-center shrink-0';
 
                 focusBadge.textContent = 'Focus: Barriera & Azelaico';
                 focusBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-sage-100 text-sage-800';
                 summaryBanner.className = 'mt-3 p-3 rounded-xl bg-sage-50 border border-sage-200/80 text-xs text-slate-700 flex items-center gap-2.5';
                 summaryIcon.className = 'w-2.5 h-2.5 rounded-full bg-sage-600 shrink-0';
                 summaryText.innerHTML = '<strong>Routine attiva (senza brufoli):</strong> Benzac 10% spento. Usi <strong>Acido Azelaico 10%</strong> (Lun, Mer, Ven) e riposo/barriera negli altri giorni.';
-            } else {
+            } else if (mode === 'active') {
                 btnB.className = 'text-left p-3.5 rounded-xl border-2 border-indigo-500 bg-indigo-50/50 transition-all flex flex-col gap-1';
                 badgeB.innerHTML = '<span class="w-2 h-2 rounded-full bg-indigo-600"></span>';
-                badgeB.className = 'w-4 h-4 rounded-full border-2 border-indigo-600 flex items-center justify-center';
+                badgeB.className = 'w-4 h-4 rounded-full border-2 border-indigo-600 flex items-center justify-center shrink-0';
 
-                btnA.className = 'text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition-all flex flex-col gap-1';
-                badgeA.innerHTML = '';
-                badgeA.className = 'w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center';
-
-                focusBadge.textContent = 'Focus: Benzac 10% Alternato';
+                focusBadge.textContent = 'Focus: Azelaico AM + Benzac PM';
                 focusBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800';
                 summaryBanner.className = 'mt-3 p-3 rounded-xl bg-indigo-50/70 border border-indigo-200/80 text-xs text-slate-700 flex items-center gap-2.5';
                 summaryIcon.className = 'w-2.5 h-2.5 rounded-full bg-indigo-600 shrink-0';
-                summaryText.innerHTML = '<strong>Routine attiva (con brufoli):</strong> <strong>Benzac 10%</strong> a risciacquo (Lun, Mer, Ven) con timer, alternato ad <strong>Acido Azelaico 10%</strong> (Mar, Gio) e riposo nel weekend.';
+                summaryText.innerHTML = '<strong>Routine attiva (con brufoli e rossore):</strong> <strong>Acido Azelaico 10% la mattina</strong> (con SPF 50 obbligatorio) e <strong>Benzac 10% a risciacquo la sera</strong> con timer (Lun, Mer, Ven).';
+            } else {
+                btnC.className = 'text-left p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50/70 transition-all flex flex-col gap-1';
+                badgeC.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-600"></span>';
+                badgeC.className = 'w-4 h-4 rounded-full border-2 border-rose-600 flex items-center justify-center shrink-0';
+
+                focusBadge.textContent = 'Focus: Benzac Spot Urgente';
+                focusBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800';
+                summaryBanner.className = 'mt-3 p-3 rounded-xl bg-rose-50 border border-rose-200/80 text-xs text-rose-900 flex items-center gap-2.5';
+                summaryIcon.className = 'w-2.5 h-2.5 rounded-full bg-rose-600 shrink-0';
+                summaryText.innerHTML = '<strong>Modalità Urgente attiva:</strong> metti subito il <strong>Benzac 10% solo sui brufoli</strong> (1-2 min poi risciacqua bene) con timer pronto. Azelaico sospeso stasera.';
             }
 
             renderDayTabs();
             renderDayRoutine();
-            if (!skipSave && window.persistState) window.persistState();
+            if (!skipSave) persistState();
         }
 
         function toggleSafetyFlag(skipSave = false) {
@@ -450,7 +408,7 @@
 
             if (state.irritation || state.squeezed) {
                 banner.classList.remove('hidden');
-                let msgs = [];
+                const msgs = [];
                 if (state.irritation) {
                     msgs.push('<strong>Pelle irritata:</strong> oggi sospendiamo sia Benzac 10% che Acido Azelaico per far riparare la barriera con sola idratazione.');
                 }
@@ -461,8 +419,9 @@
             } else {
                 banner.classList.add('hidden');
             }
+            renderDayTabs();
             renderDayRoutine();
-            if (!skipSave && window.persistState) window.persistState();
+            if (!skipSave) persistState();
         }
 
         // --- Routine Generator Logic ---
@@ -476,7 +435,7 @@
             let subtitle = '';
             let showBenzacTimer = false;
 
-            // AM Routine (consistent gentle care)
+            // AM Routine
             am.push({ title: 'Acqua tiepida', note: 'Lava il viso solo con acqua senza detergente per non sgrassare troppo.' });
             if (hasProduct('caffeine')) {
                 am.push({ title: 'The Ordinary Caffeine Solution 5% + EGCG', note: '1 piccola goccia sul contorno occhi, picchietta delicatamente senza strofinare.' });
@@ -484,10 +443,18 @@
             if (hasProduct('skin1004')) {
                 am.push({ title: 'SKIN1004 Hyalu-Cica Moisture Cream', note: 'Un velo leggero tamponando piano senza sfregare.' });
             }
+            if (state.mode === 'active' && !state.irritation && hasProduct('azelaic')) {
+                am.push({
+                    title: 'The Ordinary Azelaic Acid 10% (Mattina)',
+                    note: state.squeezed
+                        ? 'Evita i brufoli appena schiacciati! Applica un velo sottile solo sulle zone con rossore.'
+                        : 'Velo sottile sopra la crema idratante per calmare rossori e segni.'
+                });
+            }
             if (hasProduct('spf')) {
-                am.push({ title: 'Protezione Solare SPF 50', note: 'Fondamentale per non far scurire i segni rossi.' });
+                am.push({ title: 'Protezione Solare SPF 50', note: 'Obbligatoria al mattino con Azelaico per evitare che i segni rossi si scuriscano.' });
             } else {
-                am.push({ title: 'Protezione Solare SPF 50 (Consigliata)', note: 'Spunta nei tuoi prodotti appena la prendi per schiarire prima i rossori.' });
+                am.push({ title: 'Protezione Solare SPF 50 (Obbligatoria al mattino)', note: 'Spunta nei tuoi prodotti appena la prendi: è fondamentale usando Azelaico AM e Benzac PM.' });
             }
 
             // Override if Irritation today
@@ -496,14 +463,33 @@
                 tagClass = 'bg-amber-100 text-amber-800';
                 subtitle = 'Solo idratazione e riparazione della barriera';
                 if (hasProduct('cerave')) pm.push({ title: 'CeraVe Gel Moussant', note: 'Lavaggio super delicato, asciuga tamponando.' });
-                if (hasProduct('caffeine')) pm.push({ title: 'The Ordinary Caffeine Solution 5% + EGCG', note: '1 piccola goccia solo sul contorno occhi se non brucia.' });
+                if (hasProduct('caffeine')) pm.push({ title: 'The Ordinary Caffeine Solution 5% + EGCG', note: '1 goccia picchiettata sul contorno occhi.' });
                 if (hasProduct('skin1004')) pm.push({ title: 'SKIN1004 Hyalu-Cica Moisture Cream', note: 'Strato leggermente più generoso sulle zone che tirano.' });
                 return { am, pm, tag, tagClass, subtitle, showBenzacTimer: false };
             }
 
+            // Mode C: Brufoli attivi (Urgente) -> Benzac 10% subito e solo sui brufoli
+            if (state.mode === 'urgent') {
+                tag = 'Benzac Spot';
+                tagClass = 'bg-rose-100 text-rose-800';
+                subtitle = 'Trattamento urgente localizzato solo sui brufoli (a risciacquo 1-2 min)';
+                showBenzacTimer = hasProduct('benzac');
+                if (hasProduct('cerave')) pm.push({ title: 'CeraVe Gel Moussant', note: 'Lava il viso delicatamente e tampona.' });
+                if (hasProduct('benzac')) {
+                    pm.push({
+                        title: 'Benzac 10% Gel (URGENTE - solo sui brufoli)',
+                        note: state.squeezed
+                            ? 'ATTENZIONE: non mettere sui brufoli appena schiacciati/aperti! Solo una puntina sui brufoli ancora chiusi, 1-2 min poi risciacqua bene.'
+                            : 'Applica una puntina subito e SOLO sui brufoli attivi (evita il resto del viso e il contorno occhi). Lascia 1-2 min poi risciacqua bene con acqua tiepida.'
+                    });
+                }
+                if (hasProduct('caffeine')) pm.push({ title: 'The Ordinary Caffeine Solution 5% + EGCG', note: 'Applica dopo il risciacquo del Benzac, solo sul contorno occhi.' });
+                if (hasProduct('skin1004')) pm.push({ title: 'SKIN1004 Hyalu-Cica Moisture Cream', note: 'Idrata tutto il viso per proteggere la barriera cutanea.' });
+                return { am, pm, tag, tagClass, subtitle, showBenzacTimer };
+            }
+
             // Mode A: Solo bump e rossore
             if (state.mode === 'bump') {
-                // Mon, Wed, Fri -> Azelaico | Tue, Thu, Sat, Sun -> Riposo/Barriera
                 const isAzelaicDay = [0, 2, 4].includes(dayIndex);
                 if (isAzelaicDay && hasProduct('azelaic')) {
                     tag = 'Azelaico 10%';
@@ -523,24 +509,20 @@
                 }
             } else {
                 // Mode B: Brufoli attivi + bump e rossore
-                // Controlla se il giorno prima hai salvato come completato l'Acido Azelaico
                 const prevDayIndex = (dayIndex + 6) % 7;
                 const didAzelaicYesterday = state.completedHistory[prevDayIndex] === 'azelaic';
 
-                // Mon, Wed, Fri -> Benzac 10% | Tue, Thu -> Azelaico 10% (o Benzac se ieri hai completato Azelaico) | Sat, Sun -> Riposo
                 const isBenzacDay = [0, 2, 4].includes(dayIndex) || (didAzelaicYesterday && hasProduct('benzac'));
                 const isAzelaicDay = [1, 3].includes(dayIndex) && !didAzelaicYesterday;
 
                 if (isBenzacDay && hasProduct('benzac')) {
-                    tag = 'Benzac 10%';
+                    tag = 'Azel AM + Benz PM';
                     tagClass = 'bg-indigo-100 text-indigo-800';
-                    subtitle = didAzelaicYesterday
-                        ? 'Ieri hai completato Azelaico: oggi continuiamo con Benzac 10% (a risciacquo 1-2 min)'
-                        : 'Terapia breve a risciacquo (1-2 min)';
+                    subtitle = 'Mattina: Acido Azelaico 10% · Sera: Benzac 10% a risciacquo (1-2 min)';
                     showBenzacTimer = true;
                     if (hasProduct('cerave')) pm.push({ title: 'CeraVe Gel Moussant', note: 'Lava il viso e lascialo leggermente umido.' });
                     pm.push({
-                        title: 'Benzac 10% Gel (a risciacquo)',
+                        title: 'Benzac 10% Gel (Sera - a risciacquo)',
                         note: state.squeezed
                             ? 'ATTENZIONE: evita con cura i brufoli appena schiacciati! Metti uno strato sottile solo sui bump chiusi/brufoli intatti, aspetta 1-2 min e risciacqua bene.'
                             : 'Strato sottile solo dove serve (evita contorno occhi/sopracciglia). Lascia 1-2 min poi risciacqua bene con acqua tiepida.'
@@ -550,11 +532,10 @@
                 } else if (isAzelaicDay && hasProduct('azelaic')) {
                     tag = 'Azelaico 10%';
                     tagClass = 'bg-sage-100 text-sage-800';
-                    subtitle = 'Alternato al Benzac per calmare i rossori';
+                    subtitle = 'Giorno dedicato a calmare i rossori (Azelaico AM)';
                     if (hasProduct('cerave')) pm.push({ title: 'CeraVe Gel Moussant', note: 'Detersione delicata.' });
                     if (hasProduct('caffeine')) pm.push({ title: 'The Ordinary Caffeine Solution 5% + EGCG', note: '1 goccia picchiettata sul contorno occhi.' });
-                    if (hasProduct('skin1004')) pm.push({ title: 'SKIN1004 Hyalu-Cica Moisture Cream', note: 'Base idratante per proteggere la barriera.' });
-                    pm.push({ title: 'The Ordinary Azelaic Acid 10%', note: 'Velo sottile sulle zone con macchie rosse (mai insieme al Benzac).' });
+                    if (hasProduct('skin1004')) pm.push({ title: 'SKIN1004 Hyalu-Cica Moisture Cream', note: 'Idratazione e riparazione barriera per la notte.' });
                 } else {
                     tag = 'Riposo';
                     tagClass = 'bg-slate-100 text-slate-700';
@@ -578,11 +559,12 @@
                 const isSelected = idx === state.selectedDay;
                 const completedType = state.completedHistory[idx];
                 const btn = document.createElement('button');
+                btn.type = 'button';
                 btn.onclick = () => {
                     state.selectedDay = idx;
                     renderDayTabs();
                     renderDayRoutine();
-                    if (window.persistState) window.persistState();
+                    persistState();
                 };
                 btn.className = `shrink-0 px-3.5 py-2 rounded-xl border text-center transition flex flex-col items-center min-w-[68px] ${
                     isSelected
@@ -605,7 +587,7 @@
 
             const tagEl = document.getElementById('selectedDayTag');
             tagEl.textContent = plan.tag;
-            tagEl.className = `text-xs font-semibold px-2.5 py-1 rounded-lg ${plan.tagClass}`;
+            tagEl.className = `text-xs font-semibold px-2.5 py-1 rounded-lg shrink-0 ${plan.tagClass}`;
 
             renderStepList('amSteps', plan.am, 'am');
             renderStepList('pmSteps', plan.pm, 'pm');
@@ -632,16 +614,16 @@
                     ? 'benzac'
                     : 'other';
 
-                const div = document.createElement('label');
-                div.className = `step-card flex items-start gap-3 p-3 rounded-xl border border-slate-200/80 cursor-pointer ${isChecked ? 'step-checked' : 'bg-slate-50/60 hover:bg-slate-50'}`;
-                div.innerHTML = `
+                const label = document.createElement('label');
+                label.className = `step-card flex items-start gap-3 p-3 rounded-xl border border-slate-200/80 cursor-pointer ${isChecked ? 'step-checked' : 'bg-slate-50/60 hover:bg-slate-50'}`;
+                label.innerHTML = `
                     <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleStep('${key}', '${period}', '${stepType}')" class="mt-0.5 w-4 h-4 rounded text-sage-600 focus:ring-sage-500 border-slate-300">
                     <div class="flex-1 min-w-0">
                         <p class="step-title text-xs font-semibold text-slate-900">${step.title}</p>
                         <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">${step.note}</p>
                     </div>
                 `;
-                container.appendChild(div);
+                container.appendChild(label);
             });
         }
 
@@ -649,7 +631,6 @@
             const nowChecked = !state.checkedSteps[key];
             state.checkedSteps[key] = nowChecked;
 
-            // Salva in storico se hai completato l'attivo della sera (Azelaico o Benzac)
             if (period === 'pm' && (stepType === 'azelaic' || stepType === 'benzac')) {
                 if (nowChecked) {
                     state.completedHistory[state.selectedDay] = stepType;
@@ -660,7 +641,78 @@
 
             renderDayTabs();
             renderDayRoutine();
-            if (window.persistState) window.persistState();
+            persistState();
+        }
+
+        // --- Short-Contact Timer ---
+        function formatTime(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function setTimer(seconds) {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            timerSeconds = seconds;
+            document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
+            document.getElementById('timerStartBtn').textContent = 'Avvia';
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('timerStartBtn');
+            if (timerRunning) {
+                clearInterval(timerInterval);
+                timerRunning = false;
+                btn.textContent = 'Riprendi';
+            } else {
+                timerRunning = true;
+                btn.textContent = 'Pausa';
+                timerInterval = setInterval(() => {
+                    timerSeconds--;
+                    document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
+                    if (timerSeconds <= 0) {
+                        clearInterval(timerInterval);
+                        timerRunning = false;
+                        btn.textContent = 'Fatto! Risciacqua';
+                        document.getElementById('timerDisplay').textContent = '00:00';
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            setTimer(120);
+        }
+
+        // --- Product Inventory Modal ---
+        const modal = document.getElementById('productsModal');
+        document.getElementById('toggleProductsBtn').onclick = () => modal.classList.remove('hidden');
+        document.getElementById('closeProductsBtn').onclick = () => modal.classList.add('hidden');
+        modal.onclick = (e) => { if (e.target === modal) modal.classList.add('hidden'); };
+
+        function renderProductList() {
+            const container = document.getElementById('productList');
+            container.innerHTML = '';
+            state.products.forEach((p, idx) => {
+                const label = document.createElement('label');
+                label.className = 'flex items-center justify-between p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50';
+                label.innerHTML = `
+                    <div>
+                        <p class="text-xs font-semibold text-slate-900">${p.name}</p>
+                        <p class="text-[11px] text-slate-500">${p.role}</p>
+                    </div>
+                    <input type="checkbox" ${p.active ? 'checked' : ''} onchange="toggleProduct(${idx})" class="w-4 h-4 rounded text-sage-600 focus:ring-sage-500 border-slate-300">
+                `;
+                container.appendChild(label);
+            });
+        }
+
+        function toggleProduct(idx) {
+            state.products[idx].active = !state.products[idx].active;
+            renderDayTabs();
+            renderDayRoutine();
+            persistState();
         }
 
         function addNewProduct(e) {
@@ -672,7 +724,7 @@
             input.value = '';
             renderProductList();
             renderDayRoutine();
-            if (window.persistState) window.persistState();
+            persistState();
         }
     </script>
 </body>
